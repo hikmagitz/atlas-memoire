@@ -1,0 +1,14 @@
+# Atlas & Mémoire
+
+Application web pour réviser et mémoriser :
+
+- **Géographie** : capitales, drapeaux et cartes de 197 pays, 50 États américains et 18 régions françaises
+- **PAO** : votre système Personne-Action-Objet pour les 52 cartes, avec entraînement et mémorisation d'un paquet
+- **Pi** : les 100 premières décimales, avec images associées et récitation chronométrée
+
+Site statique sans compilation : ouvrez `index.html` ou publiez le dossier avec GitHub Pages.
+Les données personnelles restent dans le navigateur (`localStorage`). Utilisez « Sauvegarder » pour les exporter.
+
+Une connexion est nécessaire pour les drapeaux et les cartes.
+
+Sources : [flagcdn.com](https://flagcdn.com), [world-atlas](https://github.com/topojson/world-atlas) et [us-atlas](https://github.com/topojson/us-atlas), [france-geojson](https://github.com/gregoiredavid/france-geojson), [D3](https://d3js.org).
