@@ -7,7 +7,7 @@ const Geo = {
     const d = DATASETS[set], One = d.one[0].toUpperCase() + d.one.slice(1), Cap = d.capital[0].toUpperCase() + d.capital.slice(1);
     return [
       ['cap', `${One} → ${d.capital}`], ['capinv', `${Cap} → ${d.one}`],
-      ...(d.flags ? [['flag', `Drapeau → ${d.one}`], ['flaginv', `${One} → drapeau`]] : []),
+      ...(d.flags ? [['flag', `Drapeau → ${d.one}`], ['flaginv', `${One} → drapeau`], ['mapflag', 'Drapeau → carte']] : []),
       ['map', `Carte → ${d.one}`], ['mapinv', `Placer sur la carte`],
     ];
   },
@@ -91,7 +91,7 @@ const Geo = {
     if (q.i >= q.items.length) return this.renderResult();
     q.done = false;
     const it = q.items[q.i], d = DATASETS[c.set], m = c.mode;
-    const answerIsCapital = m === 'cap', flagChoices = m === 'flaginv', click = m === 'mapinv';
+    const answerIsCapital = m === 'cap', flagChoices = m === 'flaginv', click = ['mapinv', 'mapflag'].includes(m);
     const ask = {
       cap: `<p class="soft">${c.set === 'fr' ? 'Quel est le' : 'Quelle est la'} ${d.capital} ?</p>` + `<h1 class="big">${esc(it.name)}</h1>`,
       capinv: `<p class="soft">Cette ville est ${d.capital} de…</p><h1 class="big">${esc(it.capital)}</h1>`,
@@ -99,6 +99,7 @@ const Geo = {
       flaginv: `<p class="soft">Trouvez le drapeau</p><h1 class="big">${esc(it.name)}</h1>`,
       map: `<p class="soft">Quel est le territoire en jaune ?</p>`,
       mapinv: `<p class="soft">Cliquez sur la carte</p><h1 class="big">${esc(it.name)}</h1>`,
+      mapflag: `<p class="soft">Cliquez sur la carte à l’endroit de ce drapeau</p>${this.flag(it, 'Drapeau à placer')}`,
     }[m];
     const label = x => answerIsCapital ? x.capital : x.name;
     const typed = c.answer === 'type' && !flagChoices && !click;
@@ -153,20 +154,18 @@ const Geo = {
     const q = this.quiz, c = this.cfg, d = DATASETS[c.set];
     if (!q || q.done) return;
     q.done = true;
-    const key = this.weakKey(it), weak = Store.data.weak;
-    if (ok) { q.right++; if (weak[key] > 1) weak[key]--; else delete weak[key]; }
-    else { q.missed.push(it); weak[key] = 2; }
-    Store.save();
+    if (ok) q.right++; else q.missed.push(it);
+    Store.mark(this.weakKey(it), ok);
     $$('.choice').forEach(b => {
       b.disabled = true;
       if (b.dataset.code === it.code) b.classList.add('ok'); else if (b.dataset.code === given) b.classList.add('ko');
     });
     const wrong = !ok && given && d.items.find(x => x.code === given);
-    if (c.mode === 'mapinv') {
+    if (['mapinv', 'mapflag'].includes(c.mode)) {
       if (wrong) GeoMap.mark(wrong.code, 'bad');
       GeoMap.mark(it.code, 'good');
     }
-    const extra = wrong && ['mapinv', 'flaginv'].includes(c.mode) ? ` Vous avez choisi : ${wrong.name}.` : '';
+    const extra = wrong && ['mapinv', 'mapflag', 'flaginv'].includes(c.mode) ? ` Vous avez choisi : ${wrong.name}.` : '';
     const last = q.i + 1 === q.items.length;
     $('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'ko'}"><div><strong>${ok ? 'Juste' : 'Raté'}</strong>
       ${esc(it.name)}, ${d.capital} : ${esc(it.capital)}.${esc(extra)}${it.note ? `<p class="soft">${esc(it.note)}</p>` : ''}</div>
@@ -194,7 +193,7 @@ const Geo = {
 
 /* Comparaison tolérante des réponses écrites */
 const Match = {
-  norm: s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim()
+  norm: s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/œ/g, 'oe').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
     .replace(/^(les|le|la|l) (?=.)/, '').replace(/\bst\b/g, 'saint'),
   distance(a, b) {
     let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
