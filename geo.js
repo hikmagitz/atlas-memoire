@@ -6,9 +6,9 @@ const Geo = {
   modes(set) {
     const d = DATASETS[set], One = d.one[0].toUpperCase() + d.one.slice(1), Cap = d.capital[0].toUpperCase() + d.capital.slice(1);
     return [
-      ['cap', `${One} → ${d.capital}`], ['capinv', `${Cap} → ${d.one}`],
-      ...(d.flags ? [['flag', `Drapeau → ${d.one}`], ['flaginv', `${One} → drapeau`], ['mapflag', 'Drapeau → carte']] : []),
-      ['map', `Carte → ${d.one}`], ['mapinv', `Placer sur la carte`],
+      ['cap', t(`${One} → ${d.capital}`)], ['capinv', t(`${Cap} → ${d.one}`)],
+      ...(d.flags ? [['flag', t(`Drapeau → ${d.one}`)], ['flaginv', t(`${One} → drapeau`)], ['mapflag', t`Drapeau → carte`]] : []),
+      ['map', t(`Carte → ${d.one}`)], ['mapinv', t`Placer sur la carte`],
     ];
   },
   weakKey(it) { return `${this.cfg.mode}:${it.code}`; },
@@ -21,14 +21,14 @@ const Geo = {
 
   render() {
     if (this.quiz) return this.renderQuiz();
-    app.innerHTML = `<div class="head"><h1>Réviser la géographie</h1></div>
-      ${tabsHTML([['quiz', 'Quiz'], ['list', 'Liste à apprendre']], this.tab)}<div id="view"></div>`;
+    app.innerHTML = `<div class="head"><h1>${t`Réviser la géographie`}</h1></div>
+      ${tabsHTML([['quiz', t`Quiz`], ['list', t`Liste à apprendre`]], this.tab)}<div id="view"></div>`;
     $$('[data-tab]').forEach(b => b.onclick = () => { this.tab = b.dataset.tab; this.render(); });
     this.tab === 'quiz' ? this.renderSetup() : this.renderList();
   },
 
   setOptions: () => Object.entries(DATASETS).map(([k, d]) => [k, d.label]),
-  groupOptions() { return ['Tous', ...new Set(DATASETS[this.cfg.set].items.map(i => i.group))].map(g => [g, g]); },
+  groupOptions() { return ['Tous', ...new Set(DATASETS[this.cfg.set].items.map(i => i.group))].map(g => [g, t(g)]); },
 
   renderSetup() {
     const c = this.cfg;
@@ -37,14 +37,14 @@ const Geo = {
     const size = c.weak ? weak : pool.length;
     const canType = ['cap', 'capinv', 'flag', 'map'].includes(c.mode);
     $('#view').innerHTML = `<form class="setup">
-      <fieldset><legend>Que réviser ?</legend>${radios('set', this.setOptions(), c.set)}</fieldset>
-      <fieldset><legend>Type de question</legend>${radios('mode', this.modes(c.set), c.mode)}</fieldset>
-      <fieldset><legend>Zone</legend>${radios('group', this.groupOptions(), c.group)}</fieldset>
-      ${canType ? `<fieldset><legend>Réponse</legend>${radios('answer', [['qcm', 'Choix multiple'], ['type', 'À écrire']], c.answer)}</fieldset>` : ''}
-      <fieldset><legend>Questions</legend>${radios('count', [['10', '10'], ['20', '20'], ['all', `Toutes (${size})`]], c.count)}</fieldset>
-      <fieldset><legend>Sélection</legend>${radios('weak', [['false', 'Tout mélanger'], ['true', `Mes erreurs (${weak})`, !weak]], c.weak)}</fieldset>
-      <div><button class="btn primary" ${pool.length ? '' : 'disabled'}>Commencer le quiz</button>
-      ${pool.length ? '' : '<p class="soft">L’outre-mer n’apparaît pas sur cette carte. Choisissez un autre type de question.</p>'}</div></form>`;
+      <fieldset><legend>${t`Que réviser ?`}</legend>${radios('set', this.setOptions(), c.set)}</fieldset>
+      <fieldset><legend>${t`Type de question`}</legend>${radios('mode', this.modes(c.set), c.mode)}</fieldset>
+      <fieldset><legend>${t`Zone`}</legend>${radios('group', this.groupOptions(), c.group)}</fieldset>
+      ${canType ? `<fieldset><legend>${t`Réponse`}</legend>${radios('answer', [['qcm', t`Choix multiple`], ['type', t`À écrire`]], c.answer)}</fieldset>` : ''}
+      <fieldset><legend>${t`Questions`}</legend>${radios('count', [['10', '10'], ['20', '20'], ['all', t`Toutes (${size})`]], c.count)}</fieldset>
+      <fieldset><legend>${t`Sélection`}</legend>${radios('weak', [['false', t`Tout mélanger`], ['true', t`Mes erreurs (${weak})`, !weak]], c.weak)}</fieldset>
+      <div><button class="btn primary" ${pool.length ? '' : 'disabled'}>${t`Commencer le quiz`}</button>
+      ${pool.length ? '' : `<p class="soft">${t`L’outre-mer n’apparaît pas sur cette carte. Choisissez un autre type de question.`}</p>`}</div></form>`;
     const form = $('form');
     form.onchange = e => {
       const { name, value } = e.target;
@@ -62,16 +62,16 @@ const Geo = {
 
   renderList() {
     const c = this.cfg, d = DATASETS[c.set];
-    $('#view').innerHTML = `<div class="setup"><fieldset><legend>Que réviser ?</legend>${radios('set', this.setOptions(), c.set)}</fieldset>
-      <fieldset><legend>Zone</legend>${radios('group', this.groupOptions(), c.group)}</fieldset>
-      <label><strong>Rechercher</strong><input class="field" type="search" id="q" autocomplete="off"></label>
-      <div class="scroll"><table><thead><tr>${d.flags ? '<th>Drapeau</th>' : ''}<th>Nom</th><th>${d.capital[0].toUpperCase() + d.capital.slice(1)}</th><th>Zone</th></tr></thead><tbody></tbody></table></div></div>`;
+    $('#view').innerHTML = `<div class="setup"><fieldset><legend>${t`Que réviser ?`}</legend>${radios('set', this.setOptions(), c.set)}</fieldset>
+      <fieldset><legend>${t`Zone`}</legend>${radios('group', this.groupOptions(), c.group)}</fieldset>
+      <label><strong>${t`Rechercher`}</strong><input class="field" type="search" id="q" autocomplete="off"></label>
+      <div class="scroll"><table><thead><tr>${d.flags ? `<th>${t`Drapeau`}</th>` : ''}<th>${t`Nom`}</th><th>${t(d.capital[0].toUpperCase() + d.capital.slice(1))}</th><th>${t`Zone`}</th></tr></thead><tbody></tbody></table></div></div>`;
     const rows = () => {
       const q = Match.norm($('#q').value);
       const items = d.items.filter(i => (c.group === 'Tous' || i.group === c.group) && [i.name, i.capital, ...i.names, ...i.capitals].some(s => Match.norm(s).includes(q)));
       $('tbody').innerHTML = items.map(i => `<tr>${d.flags ? `<td><img class="flag" loading="lazy" src="https://flagcdn.com/${i.code}.svg" alt=""></td>` : ''}
-        <td><strong>${esc(i.name)}</strong></td><td>${esc(i.capital)}</td><td class="soft">${esc(i.group)}</td></tr>`).join('')
-        || '<tr><td colspan="4">Aucun résultat.</td></tr>';
+        <td><strong>${esc(i.name)}</strong></td><td>${esc(i.capital)}</td><td class="soft">${esc(t(i.group))}</td></tr>`).join('')
+        || `<tr><td colspan="4">${t`Aucun résultat.`}</td></tr>`;
     };
     rows();
     $('#q').oninput = rows;
@@ -93,13 +93,13 @@ const Geo = {
     const it = q.items[q.i], d = DATASETS[c.set], m = c.mode;
     const answerIsCapital = m === 'cap', flagChoices = m === 'flaginv', click = ['mapinv', 'mapflag'].includes(m);
     const ask = {
-      cap: `<p class="soft">${c.set === 'fr' ? 'Quel est le' : 'Quelle est la'} ${d.capital} ?</p>` + `<h1 class="big">${esc(it.name)}</h1>`,
-      capinv: `<p class="soft">Cette ville est ${d.capital} de…</p><h1 class="big">${esc(it.capital)}</h1>`,
-      flag: `<p class="soft">À qui appartient ce drapeau ?</p>${this.flag(it, 'Drapeau à identifier')}`,
-      flaginv: `<p class="soft">Trouvez le drapeau</p><h1 class="big">${esc(it.name)}</h1>`,
-      map: `<p class="soft">Quel est le territoire en jaune ?</p>`,
-      mapinv: `<p class="soft">Cliquez sur la carte</p><h1 class="big">${esc(it.name)}</h1>`,
-      mapflag: `<p class="soft">Cliquez sur la carte à l’endroit de ce drapeau</p>${this.flag(it, 'Drapeau à placer')}`,
+      cap: `<p class="soft">${t(`${c.set === 'fr' ? 'Quel est le' : 'Quelle est la'} ${d.capital} ?`)}</p>` + `<h1 class="big">${esc(it.name)}</h1>`,
+      capinv: `<p class="soft">${t(`Cette ville est ${d.capital} de…`)}</p><h1 class="big">${esc(it.capital)}</h1>`,
+      flag: `<p class="soft">${t`À qui appartient ce drapeau ?`}</p>${this.flag(it, t`Drapeau à identifier`)}`,
+      flaginv: `<p class="soft">${t`Trouvez le drapeau`}</p><h1 class="big">${esc(it.name)}</h1>`,
+      map: `<p class="soft">${t`Quel est le territoire en jaune ?`}</p>`,
+      mapinv: `<p class="soft">${t`Cliquez sur la carte`}</p><h1 class="big">${esc(it.name)}</h1>`,
+      mapflag: `<p class="soft">${t`Cliquez sur la carte à l’endroit de ce drapeau`}</p>${this.flag(it, t`Drapeau à placer`)}`,
     }[m];
     const label = x => answerIsCapital ? x.capital : x.name;
     const typed = c.answer === 'type' && !flagChoices && !click;
@@ -113,12 +113,12 @@ const Geo = {
       choices = shuffle([it, ...pick]);
     }
     app.innerHTML = `<div class="quiz">
-      <div class="row between"><span class="num">Question ${q.i + 1} / ${q.items.length} · ${q.right} juste${q.right > 1 ? 's' : ''}</span><button class="link" id="quit">Quitter le quiz</button></div>
+      <div class="row between"><span class="num">${t`Question ${q.i + 1} / ${q.items.length} · ${q.right} juste${q.right > 1 ? 's' : ''}`}</span><button class="link" id="quit">${t`Quitter le quiz`}</button></div>
       <div class="progress"><i style="width:${q.i / q.items.length * 100}%"></i></div>
       <div class="ask">${ask}</div>
-      ${m.startsWith('map') ? `<div class="map ${click ? 'click' : ''}"><p>Chargement de la carte…</p></div>` : ''}
-      ${typed ? `<form class="typed"><input class="field" aria-label="Votre réponse" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary">Valider</button></form>` : ''}
-      ${choices.length ? `<div class="choices">${choices.map((x, i) => `<button class="choice" data-code="${x.code}"><kbd>${i + 1}</kbd>${flagChoices ? this.flag(x, `Drapeau ${i + 1}`) : esc(label(x))}</button>`).join('')}</div>` : ''}
+      ${m.startsWith('map') ? `<div class="map ${click ? 'click' : ''}"><p>${t`Chargement de la carte…`}</p></div>` : ''}
+      ${typed ? `<form class="typed"><input class="field" aria-label="${t`Votre réponse`}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary">${t`Valider`}</button></form>` : ''}
+      ${choices.length ? `<div class="choices">${choices.map((x, i) => `<button class="choice" data-code="${x.code}"><kbd>${i + 1}</kbd>${flagChoices ? this.flag(x, t`Drapeau ${i + 1}`) : esc(label(x))}</button>`).join('')}</div>` : ''}
       <div id="fb" aria-live="polite"></div></div>`;
     $('#quit').onclick = () => this.stop();
     $$('.choice').forEach(b => b.onclick = () => this.answer(it, b.dataset.code === it.code, b.dataset.code));
@@ -145,7 +145,7 @@ const Geo = {
         });
       } catch (err) {
         console.error(err);
-        if (box.isConnected) box.innerHTML = '<p>La carte n’a pas pu se charger. Vérifiez votre connexion, puis relancez le quiz.</p>';
+        if (box.isConnected) box.innerHTML = `<p>${t`La carte n’a pas pu se charger. Vérifiez votre connexion, puis relancez le quiz.`}</p>`;
       }
     }
   },
@@ -165,11 +165,11 @@ const Geo = {
       if (wrong) GeoMap.mark(wrong.code, 'bad');
       GeoMap.mark(it.code, 'good');
     }
-    const extra = wrong && ['mapinv', 'mapflag', 'flaginv'].includes(c.mode) ? ` Vous avez choisi : ${wrong.name}.` : '';
+    const extra = wrong && ['mapinv', 'mapflag', 'flaginv'].includes(c.mode) ? ` ${t`Vous avez choisi : ${wrong.name}.`}` : '';
     const last = q.i + 1 === q.items.length;
-    $('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'ko'}"><div><strong>${ok ? 'Juste' : 'Raté'}</strong>
-      ${esc(it.name)}, ${d.capital} : ${esc(it.capital)}.${esc(extra)}${it.note ? `<p class="soft">${esc(it.note)}</p>` : ''}</div>
-      <button class="btn primary" id="next">${last ? 'Voir le résultat' : 'Question suivante'}</button></div>`;
+    $('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'ko'}"><div><strong>${ok ? t`Juste` : t`Raté`}</strong>
+      ${t`${esc(it.name)}, ${t(d.capital)} : ${esc(it.capital)}.`}${esc(extra)}${it.note ? `<p class="soft">${esc(it.note)}</p>` : ''}</div>
+      <button class="btn primary" id="next">${last ? t`Voir le résultat` : t`Question suivante`}</button></div>`;
     $('#next').onclick = () => { q.i++; this.renderQuiz(); window.scrollTo(0, 0); };
     $('#next').focus({ preventScroll: true });
     $('#fb').scrollIntoView({ block: 'nearest' });
@@ -177,10 +177,10 @@ const Geo = {
 
   renderResult() {
     const q = this.quiz, d = DATASETS[this.cfg.set];
-    app.innerHTML = `<div class="head"><h1>${q.right} sur ${q.items.length}</h1>
-      <p>${q.missed.length ? 'À revoir. Ces réponses restent dans « Mes erreurs » jusqu’à deux bonnes réponses.' : 'Sans faute.'}</p></div>
+    app.innerHTML = `<div class="head"><h1>${t`${q.right} sur ${q.items.length}`}</h1>
+      <p>${q.missed.length ? t`À revoir. Ces réponses restent dans « Mes erreurs » jusqu’à deux bonnes réponses.` : t`Sans faute.`}</p></div>
       ${q.missed.length ? `<div class="scroll"><table><tbody>${q.missed.map(i => `<tr>${d.flags ? `<td>${this.flag(i)}</td>` : ''}<td><strong>${esc(i.name)}</strong></td><td>${esc(i.capital)}</td></tr>`).join('')}</tbody></table></div>` : ''}
-      <div class="row">${q.missed.length ? '<button class="btn primary" id="retry">Refaire mes erreurs</button>' : ''}<button class="btn" id="back">Nouveau quiz</button></div>`;
+      <div class="row">${q.missed.length ? `<button class="btn primary" id="retry">${t`Refaire mes erreurs`}</button>` : ''}<button class="btn" id="back">${t`Nouveau quiz`}</button></div>`;
     if (q.missed.length) $('#retry').onclick = () => this.start(shuffle(q.missed));
     $('#back').onclick = () => this.stop();
   },
@@ -194,7 +194,7 @@ const Geo = {
 /* Comparaison tolérante des réponses écrites */
 const Match = {
   norm: s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/œ/g, 'oe').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
-    .replace(/^(les|le|la|l) (?=.)/, '').replace(/\bst\b/g, 'saint'),
+    .replace(/^(les|le|la|l|the) (?=.)/, '').replace(/\bst\b/g, 'saint'),
   distance(a, b) {
     let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
     for (let i = 1; i <= a.length; i++) {
@@ -274,7 +274,7 @@ const GeoMap = {
     const keyOf = i => /^\d+$/.test(i.map) ? String(Number(i.map)) : i.map;
     const itemOf = new Map(items.filter(i => byKey.has(keyOf(i))).map(i => [byKey.get(keyOf(i)), i]));
 
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Carte"></svg><div class="zoom"><button aria-label="Zoomer">+</button><button aria-label="Dézoomer">−</button></div>`;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t`Carte géographique`}"></svg><div class="zoom"><button aria-label="${t`Zoomer`}">+</button><button aria-label="${t`Dézoomer`}">−</button></div>`;
     const svg = d3.select(box).select('svg'), g = svg.append('g');
     const cls = i => !i ? '' : i === target ? 'hit target' : 'hit';
     const wire = sel => sel.attr('data-code', f => itemOf.get(f)?.code ?? null).attr('class', f => cls(itemOf.get(f)))

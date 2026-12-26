@@ -1,13 +1,13 @@
 const Langues = {
   tab: 'quiz',
   // from : langue connue ; lang : langue à apprendre ; dir : sens des questions.
-  cfg: { from: 'fr', lang: 'en', dir: 'to', answer: 'qcm', count: '10', weak: false },
+  cfg: { from: LANG, lang: LANG === 'fr' ? 'en' : 'fr', dir: 'to', answer: 'qcm', count: '10', weak: false },
   quiz: null,
 
   // Langue de la question et langue de la réponse.
   pair() { const { from, lang, dir } = this.cfg; return dir === 'to' ? [from, lang] : [lang, from]; },
   words() { const { from, lang } = this.cfg; return WORDS.filter(w => w.in[from] && w.in[lang]); },
-  name: code => LANGUAGES[code].label.toLowerCase(),
+  name: code => LANG === 'en' ? LANGUAGES[code].label : LANGUAGES[code].label.toLowerCase(),
   // Les clés avec le français gardent leur forme d'origine pour conserver les erreurs déjà enregistrées.
   weakKey(w) {
     const [src, dst] = this.pair();
@@ -21,8 +21,8 @@ const Langues = {
     c[name] = value;
   },
   langFields() {
-    return `<fieldset><legend>Langue à apprendre</legend>${radios('lang', this.langOptions(), this.cfg.lang)}</fieldset>
-      <fieldset><legend>À partir de</legend>${radios('from', this.langOptions(), this.cfg.from)}</fieldset>`;
+    return `<fieldset><legend>${t`Langue à apprendre`}</legend>${radios('lang', this.langOptions(), this.cfg.lang)}</fieldset>
+      <fieldset><legend>${t`À partir de`}</legend>${radios('from', this.langOptions(), this.cfg.from)}</fieldset>`;
   },
   // Texte balisé pour les lecteurs d'écran et les écritures de droite à gauche.
   text: (code, text) => `<span lang="${code}" dir="auto">${esc(text)}</span>`,
@@ -41,8 +41,8 @@ const Langues = {
 
   render() {
     if (this.quiz) return this.renderQuiz();
-    app.innerHTML = `<div class="head"><h1>Apprendre une langue</h1><p class="soft">Les ${this.words().length} mots du quotidien à connaître en premier.</p>${[this.cfg.lang, this.cfg.from].map(k => LANGUAGES[k].note).filter(Boolean).map(n => `<p class="soft">${esc(n)}</p>`).join('')}</div>
-      ${tabsHTML([['quiz', 'Quiz'], ['list', 'Liste à apprendre']], this.tab)}<div id="view"></div>`;
+    app.innerHTML = `<div class="head"><h1>${t`Apprendre une langue`}</h1><p class="soft">${t`Les ${this.words().length} mots du quotidien à connaître en premier.`}</p>${[this.cfg.lang, this.cfg.from].map(k => LANGUAGES[k].note).filter(Boolean).map(n => `<p class="soft">${esc(n)}</p>`).join('')}</div>
+      ${tabsHTML([['quiz', t`Quiz`], ['list', t`Liste à apprendre`]], this.tab)}<div id="view"></div>`;
     $$('[data-tab]').forEach(b => b.onclick = () => { this.tab = b.dataset.tab; this.render(); });
     this.tab === 'quiz' ? this.renderSetup() : this.renderList();
   },
@@ -54,11 +54,11 @@ const Langues = {
     const pool = c.weak ? weak : words;
     $('#view').innerHTML = `<form class="setup">
       ${this.langFields()}
-      <fieldset><legend>Sens</legend>${radios('dir', [['to', `${LANGUAGES[c.from].label} → ${this.name(c.lang)}`], ['from', `${LANGUAGES[c.lang].label} → ${this.name(c.from)}`]], c.dir)}</fieldset>
-      <fieldset><legend>Réponse</legend>${radios('answer', [['qcm', 'Choix multiple'], ['type', 'À écrire']], c.answer)}</fieldset>
-      <fieldset><legend>Questions</legend>${radios('count', [['10', '10'], ['20', '20'], ['all', `Toutes (${pool.length})`]], c.count)}</fieldset>
-      <fieldset><legend>Sélection</legend>${radios('weak', [['false', 'Tout mélanger'], ['true', `Mes erreurs (${weak.length})`, !weak.length]], c.weak)}</fieldset>
-      <div><button class="btn primary">Commencer le quiz</button></div></form>`;
+      <fieldset><legend>${t`Sens`}</legend>${radios('dir', [['to', `${LANGUAGES[c.from].label} → ${this.name(c.lang)}`], ['from', `${LANGUAGES[c.lang].label} → ${this.name(c.from)}`]], c.dir)}</fieldset>
+      <fieldset><legend>${t`Réponse`}</legend>${radios('answer', [['qcm', t`Choix multiple`], ['type', t`À écrire`]], c.answer)}</fieldset>
+      <fieldset><legend>${t`Questions`}</legend>${radios('count', [['10', '10'], ['20', '20'], ['all', t`Toutes (${pool.length})`]], c.count)}</fieldset>
+      <fieldset><legend>${t`Sélection`}</legend>${radios('weak', [['false', t`Tout mélanger`], ['true', t`Mes erreurs (${weak.length})`, !weak.length]], c.weak)}</fieldset>
+      <div><button class="btn primary">${t`Commencer le quiz`}</button></div></form>`;
     const form = $('form');
     form.onchange = e => {
       const { name, value } = e.target;
@@ -76,15 +76,15 @@ const Langues = {
   renderList() {
     const { from, lang } = this.cfg, words = this.words();
     $('#view').innerHTML = `<div class="setup">${this.langFields()}
-      <label><strong>Rechercher</strong><input class="field" type="search" id="q" autocomplete="off"></label>
-      <div class="scroll"><table><thead><tr><th>${LANGUAGES[from].label}</th><th>${LANGUAGES[lang].label}</th><th>Aussi accepté</th></tr></thead><tbody></tbody></table></div></div>`;
+      <label><strong>${t`Rechercher`}</strong><input class="field" type="search" id="q" autocomplete="off"></label>
+      <div class="scroll"><table><thead><tr><th>${LANGUAGES[from].label}</th><th>${LANGUAGES[lang].label}</th><th>${t`Aussi accepté`}</th></tr></thead><tbody></tbody></table></div></div>`;
     const rows = () => {
       const q = Match.norm($('#q').value);
       const cell = (w, code) => this.main(w, code) + (code === 'fr' && w.hint ? `<br><span class="soft read">${esc(w.hint)}</span>` : '');
       $('tbody').innerHTML = words.filter(w => [...this.answers(w, from), ...this.answers(w, lang)].some(s => Match.norm(s).includes(q))).map(w => `<tr>
         <td><strong>${cell(w, from)}</strong></td><td>${cell(w, lang)}</td>
         <td class="soft">${this.text(lang, w.in[lang].all.slice(1).join(', '))}</td></tr>`).join('')
-        || '<tr><td colspan="3">Aucun résultat.</td></tr>';
+        || `<tr><td colspan="3">${t`Aucun résultat.`}</td></tr>`;
     };
     rows();
     $('#q').oninput = rows;
@@ -101,11 +101,11 @@ const Langues = {
     const w = q.items[q.i], typed = this.cfg.answer === 'type';
     const choices = typed ? [] : shuffle([w, ...shuffle(words.filter(x => x !== w && !this.overlap(x, w, src) && !this.overlap(x, w, dst))).slice(0, 3)]);
     app.innerHTML = `<div class="quiz">
-      <div class="row between"><span class="num">Question ${q.i + 1} / ${q.items.length} · ${q.right} juste${q.right > 1 ? 's' : ''}</span><button class="link" id="quit">Quitter le quiz</button></div>
+      <div class="row between"><span class="num">${t`Question ${q.i + 1} / ${q.items.length} · ${q.right} juste${q.right > 1 ? 's' : ''}`}</span><button class="link" id="quit">${t`Quitter le quiz`}</button></div>
       <div class="progress"><i style="width:${q.i / q.items.length * 100}%"></i></div>
-      <div class="ask"><p class="soft">Traduisez en ${this.name(dst)}</p>
+      <div class="ask"><p class="soft">${t`Traduisez en ${this.name(dst)}`}</p>
         <h1 class="big">${this.text(src, w.in[src].all[0])}</h1>${[w.in[src].read, src === 'fr' && w.hint].filter(Boolean).map(t => `<p class="soft">${esc(t)}</p>`).join('')}</div>
-      ${typed ? `<form class="typed"><input class="field" aria-label="Votre réponse" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary">Valider</button></form>`
+      ${typed ? `<form class="typed"><input class="field" aria-label="${t`Votre réponse`}" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary">${t`Valider`}</button></form>`
         : `<div class="choices">${choices.map((x, i) => `<button class="choice" data-i="${i}"><kbd>${i + 1}</kbd>${this.main(x, dst)}</button>`).join('')}</div>`}
       <div id="fb" aria-live="polite"></div></div>`;
     $('#quit').onclick = () => this.stop();
@@ -136,9 +136,9 @@ const Langues = {
     if (ok) q.right++; else q.missed.push(w);
     Store.mark(this.weakKey(w), ok);
     const [src, dst] = this.pair(), more = w.in[dst].all.slice(1);
-    $('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'ko'}"><div><strong>${ok ? 'Juste' : 'Raté'}</strong>
-      ${this.text(src, w.in[src].all[0])} : ${this.main(w, dst)}${more.length ? `<p class="soft">Aussi : ${this.text(dst, more.join(', '))}</p>` : ''}</div>
-      <button class="btn primary" id="next">${q.i + 1 === q.items.length ? 'Voir le résultat' : 'Question suivante'}</button></div>`;
+    $('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'ko'}"><div><strong>${ok ? t`Juste` : t`Raté`}</strong>
+      ${t`${this.text(src, w.in[src].all[0])} : ${this.main(w, dst)}`}${more.length ? `<p class="soft">${t`Aussi : ${this.text(dst, more.join(', '))}`}</p>` : ''}</div>
+      <button class="btn primary" id="next">${q.i + 1 === q.items.length ? t`Voir le résultat` : t`Question suivante`}</button></div>`;
     $('#next').onclick = () => { q.i++; this.renderQuiz(); window.scrollTo(0, 0); };
     $('#next').focus({ preventScroll: true });
     $('#fb').scrollIntoView({ block: 'nearest' });
@@ -146,10 +146,10 @@ const Langues = {
 
   renderResult() {
     const q = this.quiz, { from, lang } = this.cfg;
-    app.innerHTML = `<div class="head"><h1>${q.right} sur ${q.items.length}</h1>
-      <p>${q.missed.length ? 'À revoir. Ces mots restent dans « Mes erreurs » jusqu’à deux bonnes réponses.' : 'Sans faute.'}</p></div>
+    app.innerHTML = `<div class="head"><h1>${t`${q.right} sur ${q.items.length}`}</h1>
+      <p>${q.missed.length ? t`À revoir. Ces mots restent dans « Mes erreurs » jusqu’à deux bonnes réponses.` : t`Sans faute.`}</p></div>
       ${q.missed.length ? `<div class="scroll"><table><tbody>${q.missed.map(w => `<tr><td><strong>${this.main(w, from)}</strong></td><td>${this.main(w, lang)}</td></tr>`).join('')}</tbody></table></div>` : ''}
-      <div class="row">${q.missed.length ? '<button class="btn primary" id="retry">Refaire mes erreurs</button>' : ''}<button class="btn" id="back">Nouveau quiz</button></div>`;
+      <div class="row">${q.missed.length ? `<button class="btn primary" id="retry">${t`Refaire mes erreurs`}</button>` : ''}<button class="btn" id="back">${t`Nouveau quiz`}</button></div>`;
     if (q.missed.length) $('#retry').onclick = () => this.start(shuffle(q.missed));
     $('#back').onclick = () => this.stop();
   },

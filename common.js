@@ -64,7 +64,7 @@ const Store = {
   save() { this.write(); this.onsave?.(); },
   write() {
     try { localStorage.setItem(this.key, JSON.stringify(this.data)); }
-    catch { toast('Enregistrement impossible dans ce navigateur.'); }
+    catch { toast(t`Enregistrement impossible dans ce navigateur.`); }
   },
 };
 
@@ -73,12 +73,14 @@ const SUITS = { S: ['♠', 'Pique'], H: ['♥', 'Cœur'], D: ['♦', 'Carreau'],
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R'];
 const RANK_NAMES = { A: 'As', V: 'Valet', D: 'Dame', R: 'Roi' };
 const CARD_IDS = Object.keys(SUITS).flatMap(s => RANKS.map(r => s + r));
-const cardName = id => `${RANK_NAMES[id.slice(1)] || id.slice(1)} de ${SUITS[id[0]][1].toLowerCase()}`;
+const cardName = id => t`${t(RANK_NAMES[id.slice(1)] || id.slice(1))} de ${t(SUITS[id[0]][1]).toLowerCase()}`;
+// Les cartes sont enregistrées avec V, D et R, affichés J, Q et K en anglais.
+const cardRank = id => t(id.slice(1));
 const cardClass = id => 'card' + ('HD'.includes(id[0]) ? ' red' : '');
 const cardHTML = (id, extra = '') =>
-  `<span class="${cardClass(id)} ${extra}" role="img" aria-label="${cardName(id)}"><span>${id.slice(1)}</span><span>${SUITS[id[0]][0]}</span></span>`;
+  `<span class="${cardClass(id)} ${extra}" role="img" aria-label="${cardName(id)}"><span>${cardRank(id)}</span><span>${SUITS[id[0]][0]}</span></span>`;
 const pickerHTML = used => `<div class="picker">${CARD_IDS.map(id =>
-  `<button class="${cardClass(id)}" data-card="${id}" aria-label="${cardName(id)}" ${used.includes(id) ? 'disabled' : ''}><span>${id.slice(1)}</span><span>${SUITS[id[0]][0]}</span></button>`).join('')}</div>`;
+  `<button class="${cardClass(id)}" data-card="${id}" aria-label="${cardName(id)}" ${used.includes(id) ? 'disabled' : ''}><span>${cardRank(id)}</span><span>${SUITS[id[0]][0]}</span></button>`).join('')}</div>`;
 
 const radios = (name, options, value) => `<div class="opts">${options.map(([v, label, off]) =>
   `<label class="opt"><input type="radio" name="${name}" value="${esc(v)}" ${String(v) === String(value) ? 'checked' : ''} ${off ? 'disabled' : ''}><span>${esc(label)}</span></label>`).join('')}</div>`;
