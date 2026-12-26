@@ -8,7 +8,7 @@ Object.assign(EN, {
   'Ouvrir le menu': 'Open menu', 'Fermer le menu': 'Close menu', 'Modules': 'Modules',
   'Apprendre': 'Learn', 'Géographie': 'Geography', 'Langues': 'Languages', 'Maths': 'Maths',
   'Mémoriser': 'Memorise', 'Cartes PAO': 'PAO cards', 'Pi': 'Pi',
-  'Réglages': 'Settings', 'English': 'Français',
+  'Réglages': 'Settings', 'Mode clair': 'Light mode', 'Mode sombre': 'Dark mode', 'English': 'Français',
   'Mes données': 'My data', 'Sauvegarder': 'Back up', 'Restaurer': 'Restore',
   'Remplacer vos données actuelles par celles de ce fichier ?': 'Replace your current data with the data in this file?',
   'Remplacer vos données actuelles, y compris dans votre compte, par celles de ce fichier ?': 'Replace your current data, including in your account, with the data in this file?',
