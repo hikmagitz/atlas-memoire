@@ -1,4 +1,4 @@
-const PAGES = { geo: Geo, langues: Langues, pao: Pao, pi: Pi, ...(Compte.enabled && { compte: Compte }) };
+const PAGES = { geo: Geo, langues: Langues, maths: Maths, pao: Pao, pi: Pi, ...(Compte.enabled && { compte: Compte }) };
 const page = () => PAGES[location.hash.slice(1)] || Geo;
 
 function route() {
@@ -24,7 +24,7 @@ $('#import-file').onchange = async e => {
     if (!confirm(`Remplacer vos données actuelles${Compte.user ? ', y compris dans votre compte,' : ''} par celles de ce fichier ?`)) return;
     Store.data = Store.clean(raw);
     Store.save();
-    Geo.quiz = Langues.quiz = Pao.drill = Pao.study = Pao.recall = Pi.run = null;
+    Geo.quiz = Langues.quiz = Maths.quiz = Pao.drill = Pao.study = Pao.recall = Pi.run = null;
     Pao.entry = false;
     route();
     toast('Données restaurées.');

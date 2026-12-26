@@ -4,6 +4,7 @@ Application web pour réviser et mémoriser :
 
 - **Géographie** : capitales, drapeaux et cartes de 197 pays, 50 États américains et 18 régions françaises
 - **Langues** : les mots du quotidien en français, anglais, espagnol, allemand, roumain et arabe, d’une langue vers n’importe quelle autre (une langue s’ajoute dans `langues-data.js`)
+- **Maths** : les formules de dérivées, d’intégrales et de trigonométrie, en quiz ou en liste (une formule s’ajoute dans `maths-data.js`)
 - **PAO** : votre système Personne-Action-Objet pour les 52 cartes, avec entraînement et mémorisation d'un paquet
 - **Pi** : les 100 premières décimales, avec images associées et récitation chronométrée
 
@@ -18,6 +19,8 @@ Avec un compte (e-mail et mot de passe, ou Google si `SERVER.google` est activé
 - `sync.js` : fusion et envoi des données
 - `supabase/atlas_saves.sql` : la table à créer
 - `vendor/` : la bibliothèque `@supabase/supabase-js`, copiée depuis npm
+
+Les formules sont affichées par [KaTeX](https://katex.org), copié depuis npm dans `vendor/katex/`.
 
 Une connexion est nécessaire pour les drapeaux et les cartes.
 

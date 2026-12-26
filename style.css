@@ -104,6 +104,16 @@ legend { font-weight: 700; padding: 0; margin-bottom: 10px; }
 .zoom { position: absolute; right: 12px; top: 12px; display: grid; gap: 6px; }
 .zoom button { width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); font-size: 1.2rem; }
 
+/* Formules */
+.tex { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 7px 2px; }
+.formulas .tex, .feedback .tex .tex, .reveal .tex .tex { display: inline-block; vertical-align: middle; }
+.big-tex { font-weight: 400; font-size: clamp(1.25rem, 5vw, 2.1rem); letter-spacing: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .45em 2px; }
+.formulas { display: grid; gap: 8px; }
+.formulas ul { list-style: none; margin: 0; padding: 0; }
+.formulas li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .3em; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.formulas .note { margin-left: auto; padding-left: 16px; font-size: .9rem; }
+.reveal { flex-direction: column; gap: 20px; }
+
 /* Tableaux */
 .scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
@@ -144,8 +154,9 @@ button.card:disabled { opacity: .22; }
 #toast { pointer-events: none; position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 8px; max-width: 90vw; }
 #toast:empty { display: none; }
 @media (max-width: 640px) {
-  .top nav { order: 3; width: 100%; } .top nav a { flex: auto; text-align: center; padding: 9px 4px; font-size: clamp(.8rem, 3.9vw, 1rem); white-space: nowrap; }
+  .top nav { order: 3; width: 100%; gap: 2px; } .top nav a { flex: auto; text-align: center; padding: 9px 4px; font-size: clamp(.8rem, 3.9vw, 1rem); white-space: nowrap; }
   .picker { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .choices.maths { grid-template-columns: 1fr; }
   .choice { padding: 10px; } .choice .flag { height: 60px; } .choice kbd { display: none; }
   .pao-head { display: none; }
   .pao-row { grid-template-columns: 46px minmax(0, 1fr); }
