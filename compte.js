@@ -37,7 +37,7 @@ const Compte = {
     Sync.onchange = deckChanged => {
       if (deckChanged) { Pao.study = Pao.recall = null; Pao.entry = false; }
       const typing = document.activeElement?.matches('input:not([type=radio])');
-      if (deckChanged || !(typing || Geo.quiz || Langues.quiz || Pao.drill || Pao.study || Pao.recall || Pi.run)) page().render();
+      if (deckChanged || !(typing || Geo.quiz || Langues.quiz || Maths.quiz || Pao.drill || Pao.study || Pao.recall || Pi.run)) page().render();
     };
     Store.onsave = () => Sync.later();
 
@@ -171,7 +171,7 @@ const Compte = {
     this.pending = false; if ($('#out')) $('#out').disabled = false;
     if (!sent && !confirm('Vos dernières modifications n’ont pas pu être envoyées à votre compte. Se déconnecter et les perdre ?')) return;
     Sync.forget();
-    Geo.quiz = Langues.quiz = Pao.drill = Pao.study = Pao.recall = Pi.run = null;
+    Geo.quiz = Langues.quiz = Maths.quiz = Pao.drill = Pao.study = Pao.recall = Pi.run = null;
     Pao.entry = false;
     await this.auth.signOut({ scope: 'local' });
     this.setUser(null);
