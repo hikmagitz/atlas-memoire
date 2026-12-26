@@ -11,6 +11,10 @@ Application web pour réviser et mémoriser :
 Site statique sans compilation : ouvrez `index.html` ou publiez le dossier avec GitHub Pages.
 Sans compte, les données personnelles restent dans le navigateur (`localStorage`). « Sauvegarder » les exporte.
 
+## Navigation
+
+Le menu est dans `index.html`, en deux groupes : « Apprendre » et « Mémoriser ». Pour ajouter un module, ajoutez son lien dans le groupe voulu et son objet dans `PAGES` (`main.js`). Le menu reste affiché à gauche sur ordinateur et s’ouvre avec un bouton sur petit écran (`menu.js`).
+
 ## Comptes
 
 Avec un compte (e-mail et mot de passe, ou Google si `SERVER.google` est activé), les données sont aussi enregistrées sur [Supabase](https://supabase.com) et suivies sur tous les appareils. Les modifications faites hors connexion sont fusionnées au retour du réseau.

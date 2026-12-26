@@ -76,7 +76,11 @@ const Compte = {
     }
     if ((changed || force) && page() === this) this.render();
   },
-  link() { $('#account').textContent = this.user ? 'Mon compte' : 'Se connecter'; },
+  link() {
+    const label = this.user ? 'Mon compte' : 'Se connecter';
+    $('#account span').textContent = label;
+    if (page() === this) $('#where').textContent = label;
+  },
   say(text, bad = false) { this.notice = { text, bad }; if (page() === this) this.showNotice(); },
   showNotice() {
     const box = $('#notice');
