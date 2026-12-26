@@ -3,14 +3,12 @@ const page = () => PAGES[location.hash.slice(1)] || Geo;
 
 function route() {
   const current = page();
-  $$('.top nav a, #account').forEach(a => {
-    if (PAGES[a.hash.slice(1)] === current) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-  });
+  Menu.show(id => PAGES[id] === current);
   current.render();
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
-document.addEventListener('keydown', e => { if (!e.ctrlKey && !e.metaKey && !e.altKey) page().key?.(e); });
+document.addEventListener('keydown', e => { if (!Menu.isOpen() && !e.ctrlKey && !e.metaKey && !e.altKey) page().key?.(e); });
 
 $('#export').onclick = () => download(Store.data, 'atlas-memoire.json');
 $('#import').onclick = () => $('#import-file').click();
@@ -31,6 +29,7 @@ $('#import-file').onchange = async e => {
   } catch { toast('Ce fichier n’est pas une sauvegarde Atlas & Mémoire.'); }
 };
 
+Menu.init();
 Store.load();
 Sync.loadMeta();
 route();
