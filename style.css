@@ -35,6 +35,11 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .top nav a[aria-current] { background: var(--main); color: var(--on-main); }
 .backup { margin-left: auto; display: flex; gap: 16px; }
 .link { border: 0; background: none; padding: 6px 0; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
+.link[aria-current] { color: var(--ink); font-weight: 600; }
+.account, .account form { display: grid; gap: 18px; }
+.account { max-width: 420px; }
+.account label { display: grid; gap: 6px; font-weight: 600; }
+.account .or { text-align: center; }
 .link:hover { color: var(--ink); }
 
 main { max-width: 1080px; margin: 0 auto; padding: clamp(24px, 5vw, 48px) clamp(16px, 4vw, 40px) 80px; display: grid; gap: 28px; }

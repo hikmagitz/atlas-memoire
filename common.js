@@ -23,6 +23,14 @@ function toast(text) {
   toast.timer = setTimeout(() => { $('#toast').textContent = ''; }, 3500);
 }
 
+function download(data, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 const isObject = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 
 /* Sauvegarde locale */
@@ -53,7 +61,8 @@ const Store = {
     if (!ok) weak[key] = 2; else if (weak[key] > 1) weak[key]--; else delete weak[key];
     this.save();
   },
-  save() {
+  save() { this.write(); this.onsave?.(); },
+  write() {
     try { localStorage.setItem(this.key, JSON.stringify(this.data)); }
     catch { toast('Enregistrement impossible dans ce navigateur.'); }
   },

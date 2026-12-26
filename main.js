@@ -1,9 +1,9 @@
-const PAGES = { geo: Geo, langues: Langues, pao: Pao, pi: Pi };
+const PAGES = { geo: Geo, langues: Langues, pao: Pao, pi: Pi, ...(Compte.enabled && { compte: Compte }) };
 const page = () => PAGES[location.hash.slice(1)] || Geo;
 
 function route() {
   const current = page();
-  $$('.top nav a').forEach(a => {
+  $$('.top nav a, #account').forEach(a => {
     if (PAGES[a.hash.slice(1)] === current) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   current.render();
@@ -12,13 +12,7 @@ function route() {
 window.addEventListener('hashchange', route);
 document.addEventListener('keydown', e => { if (!e.ctrlKey && !e.metaKey && !e.altKey) page().key?.(e); });
 
-$('#export').onclick = () => {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(Store.data, null, 2)], { type: 'application/json' }));
-  a.download = 'atlas-memoire.json';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-};
+$('#export').onclick = () => download(Store.data, 'atlas-memoire.json');
 $('#import').onclick = () => $('#import-file').click();
 $('#import-file').onchange = async e => {
   const file = e.target.files[0];
@@ -27,7 +21,7 @@ $('#import-file').onchange = async e => {
   try {
     const raw = JSON.parse(await file.text());
     if (!isObject(raw) || !isObject(raw.pao)) throw new Error('format');
-    if (!confirm('Remplacer vos données actuelles par celles de ce fichier ?')) return;
+    if (!confirm(`Remplacer vos données actuelles${Compte.user ? ', y compris dans votre compte,' : ''} par celles de ce fichier ?`)) return;
     Store.data = Store.clean(raw);
     Store.save();
     Geo.quiz = Langues.quiz = Pao.drill = Pao.study = Pao.recall = Pi.run = null;
@@ -38,4 +32,6 @@ $('#import-file').onchange = async e => {
 };
 
 Store.load();
+Sync.loadMeta();
 route();
+Compte.init();
