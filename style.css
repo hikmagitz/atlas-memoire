@@ -1,17 +1,17 @@
+/* Le mode est choisi par theme.js, qui pose data-theme sur <html>. */
 :root {
-  color-scheme: light dark;
-  --bg: #edf3f7; --panel: #fff; --ink: #10283f; --soft: #506679; --line: #c9d6e0;
-  --main: #123c69; --on-main: #fff; --mark: #ffc93c; --tint: #dfeaf2;
-  --ok: #1c7a4d; --ok-bg: #daf1e4; --ko: #c22f2f; --ko-bg: #fbe1df;
-  --sea: #d5e6f0; --land: #fafcfd; --coast: #8fa6b7;
+  color-scheme: light;
+  --bg: #f5f0f4; --panel: #fff; --ink: #2a1730; --soft: #6b5870; --line: #ddd0dc;
+  --main: #6a2c6b; --on-main: #fff; --mark: #ffcb2e; --on-mark: #2a1730; --tint: #efe3ee;
+  --ok: #1a7548; --ok-bg: #d9f1e3; --ko: #bd2f24; --ko-bg: #fde2dc;
+  --sea: #e6dfec; --land: #fffdfe; --coast: #a48fa8;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0c1926; --panel: #142637; --ink: #e8f0f6; --soft: #a0b4c5; --line: #2d4559;
-    --main: #ffc93c; --on-main: #10283f; --mark: #ffc93c; --tint: #1d3549;
-    --ok: #6fd6a0; --ok-bg: #17402f; --ko: #ff938b; --ko-bg: #4b2427;
-    --sea: #10202f; --land: #34506a; --coast: #6d8aa2;
-  }
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #1a111e; --panel: #271b2d; --ink: #f6eef5; --soft: #bda9c1; --line: #463550;
+  --main: #ffbf6b; --on-main: #2a1730; --mark: #ffd23f; --on-mark: #2a1730; --tint: #38283f;
+  --ok: #74d9a4; --ok-bg: #1b4634; --ko: #ff9a86; --ko-bg: #5a261f;
+  --sea: #201626; --land: #594562; --coast: #937b9c;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -39,7 +39,8 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .side nav a:hover, .side-data > :is(a, button):hover { background: var(--tint); color: var(--ink); }
 .side a[aria-current] { background: var(--main); color: var(--on-main); }
 .side a[aria-current]:hover { background: var(--main); color: var(--on-main); }
-.side-data { margin-top: auto; }
+nav + .side-data { margin-top: auto; }
+:root[data-theme=dark] .to-dark, :root:not([data-theme=dark]) .to-light { display: none; }
 .side svg, .bar svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .bar { display: none; }
 #menu, #menu-close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; }
@@ -54,7 +55,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   .side { width: min(300px, 86vw); visibility: hidden; transform: translateX(-100%); transition: transform .2s, visibility .2s; }
   .menu-open .side { visibility: visible; transform: none; transition: transform .2s; }
   .menu-open { overflow: hidden; }
-  .menu-open #shade { display: block; position: fixed; z-index: 2; inset: 0; background: rgb(8 18 28 / .55); }
+  .menu-open #shade { display: block; position: fixed; z-index: 2; inset: 0; background: rgb(20 10 24 / .6); }
   :root { scroll-padding-top: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { .side, .menu-open .side { transition: none; } }
@@ -166,7 +167,7 @@ button.card:disabled { opacity: .22; }
 .digits { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: clamp(1.25rem, 4vw, 1.7rem); font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: .06em; }
 .digits .bad { color: var(--ko); text-decoration: underline; }
 .digits .wait { color: var(--soft); opacity: .5; }
-.digits .cur { background: var(--mark); color: #10283f; border-radius: 3px; opacity: 1; }
+.digits .cur { background: var(--mark); color: var(--on-mark); border-radius: 3px; opacity: 1; }
 .pegs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px 20px; }
 .peg { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: center; }
 .peg b { font-variant-numeric: tabular-nums; min-width: 2.4em; }

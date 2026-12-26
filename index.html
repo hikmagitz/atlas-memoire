@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas & Mémoire</title>
 <meta name="description" content="Réviser les pays, capitales et drapeaux, apprendre les mots de base d’une langue et les formules de mathématiques, mémoriser un paquet de cartes avec le système PAO et 100 décimales de pi.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123c69'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='%23ffc93c'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236a2c6b'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='%23ffbf3f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
+<meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 </head>
 <body>
 <header class="bar">
@@ -34,6 +36,10 @@
       <li><a href="#pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8c1-2 2-2 4-2h12M9 6c0 5-.5 9-3 12M15 6v9c0 2 1 3 3 3"/></svg><span>Pi</span></a></li>
     </ul>
   </nav>
+  <section class="side-data" aria-labelledby="nav-settings">
+    <h2 id="nav-settings">Réglages</h2>
+    <button id="theme"><svg class="to-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg><svg class="to-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="to-light">Mode clair</span><span class="to-dark">Mode sombre</span></button>
+  </section>
   <section class="side-data" aria-labelledby="nav-data">
     <h2 id="nav-data">Mes données</h2>
     <a id="account" href="#compte" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3-7 8-7s8 3 8 7"/></svg><span>Se connecter</span></a>
