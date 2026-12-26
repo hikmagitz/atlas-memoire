@@ -14,8 +14,8 @@ const AUTH_ERRORS = {
   over_request_rate_limit: 'Trop d’essais. Réessayez dans quelques minutes.',
   signup_disabled: 'La création de compte est fermée pour le moment.',
 };
-const authError = e => AUTH_ERRORS[e.code]
-  || (e.name === 'AuthRetryableFetchError' ? 'Connexion au serveur impossible. Vérifiez votre accès à Internet.' : 'Cela n’a pas marché. Réessayez dans un instant.');
+const authError = e => t(AUTH_ERRORS[e.code] || '')
+  || (e.name === 'AuthRetryableFetchError' ? t`Connexion au serveur impossible. Vérifiez votre accès à Internet.` : t`Cela n’a pas marché. Réessayez dans un instant.`);
 
 const Compte = {
   enabled: Boolean(SERVER.url && SERVER.key),
@@ -59,8 +59,8 @@ const Compte = {
       history.replaceState(null, '', this.home() + '#compte');
       const { data: { session } } = await this.auth.getSession();
       if (error || params.has('error') || !session) {
-        this.say(params.get('error_code') === 'otp_expired' ? 'Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.'
-          : 'La connexion n’a pas pu se terminer ici. Si vous veniez de confirmer votre adresse, connectez-vous avec votre mot de passe.', true);
+        this.say(params.get('error_code') === 'otp_expired' ? t`Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.`
+          : t`La connexion n’a pas pu se terminer ici. Si vous veniez de confirmer votre adresse, connectez-vous avec votre mot de passe.`, true);
       }
       route();
     }
@@ -77,7 +77,7 @@ const Compte = {
     if ((changed || force) && page() === this) this.render();
   },
   link() {
-    const label = this.user ? 'Mon compte' : 'Se connecter';
+    const label = this.user ? t`Mon compte` : t`Se connecter`;
     $('#account span').textContent = label;
     if (page() === this) $('#where').textContent = label;
   },
@@ -90,8 +90,8 @@ const Compte = {
   status() {
     const el = $('#sync');
     if (el) el.textContent = {
-      idle: '', busy: 'Synchronisation en cours…', ok: 'Vos données sont à jour dans votre compte.',
-      error: 'Synchronisation impossible pour le moment. Vos données restent sur cet appareil et seront envoyées dès que possible.',
+      idle: '', busy: t`Synchronisation en cours…`, ok: t`Vos données sont à jour dans votre compte.`,
+      error: t`Synchronisation impossible pour le moment. Vos données restent sur cet appareil et seront envoyées dès que possible.`,
     }[Sync.state];
   },
 
@@ -99,16 +99,16 @@ const Compte = {
     if (this.user && this.recovery) return this.renderPassword();
     if (this.user) return this.renderUser();
     const m = this.mode;
-    const title = { in: 'Se connecter', up: 'Créer un compte', reset: 'Mot de passe oublié' }[m];
+    const title = { in: t`Se connecter`, up: t`Créer un compte`, reset: t`Mot de passe oublié` }[m];
     app.innerHTML = `<div class="head"><h1>${title}</h1><p class="soft">${m === 'reset'
-      ? 'Recevez un lien par e-mail pour choisir un nouveau mot de passe. Ouvrez-le dans ce navigateur.'
-      : 'Retrouvez vos fiches, vos erreurs à revoir et votre record sur tous vos appareils. Ce que vous avez déjà ici sera ajouté à votre compte.'}</p></div>
-      <div class="account">${m === 'reset' || !SERVER.google ? '' : '<button class="btn" id="google">Continuer avec Google</button><p class="soft or">ou avec votre adresse e-mail</p>'}
-      <form><label>Adresse e-mail<input class="field" type="email" name="email" autocomplete="email" required value="${esc(this.email)}"></label>
-      ${m === 'reset' ? '' : `<label>Mot de passe${m === 'up' ? ' (8 caractères au moins)' : ''}<input class="field" type="password" name="password" required ${m === 'up' ? 'minlength="8" autocomplete="new-password"' : 'autocomplete="current-password"'}></label>`}
-      <button class="btn primary">${m === 'reset' ? 'Recevoir le lien' : title}</button></form>
+      ? t`Recevez un lien par e-mail pour choisir un nouveau mot de passe. Ouvrez-le dans ce navigateur.`
+      : t`Retrouvez vos fiches, vos erreurs à revoir et votre record sur tous vos appareils. Ce que vous avez déjà ici sera ajouté à votre compte.`}</p></div>
+      <div class="account">${m === 'reset' || !SERVER.google ? '' : `<button class="btn" id="google">${t`Continuer avec Google`}</button><p class="soft or">${t`ou avec votre adresse e-mail`}</p>`}
+      <form><label>${t`Adresse e-mail`}<input class="field" type="email" name="email" autocomplete="email" required value="${esc(this.email)}"></label>
+      ${m === 'reset' ? '' : `<label>${m === 'up' ? t`Mot de passe (8 caractères au moins)` : t`Mot de passe`}<input class="field" type="password" name="password" required ${m === 'up' ? 'minlength="8" autocomplete="new-password"' : 'autocomplete="current-password"'}></label>`}
+      <button class="btn primary">${m === 'reset' ? t`Recevoir le lien` : title}</button></form>
       <div id="notice" role="status"></div>
-      <div class="row">${[['in', 'J’ai déjà un compte'], ['up', 'Créer un compte'], ['reset', 'Mot de passe oublié']].filter(([k]) => k !== m)
+      <div class="row">${[['in', t`J’ai déjà un compte`], ['up', t`Créer un compte`], ['reset', t`Mot de passe oublié`]].filter(([k]) => k !== m)
         .map(([k, label]) => `<button class="link" data-mode="${k}">${label}</button>`).join('')}</div></div>`;
     this.showNotice();
     $('form').onsubmit = e => { e.preventDefault(); this.submit(e.target); };
@@ -121,11 +121,11 @@ const Compte = {
 
   renderUser() {
     const aside = readJSON(Sync.asideKey);
-    app.innerHTML = `<div class="head"><h1>Mon compte</h1><p class="soft">${esc(this.user.email || '')}</p></div>
+    app.innerHTML = `<div class="head"><h1>${t`Mon compte`}</h1><p class="soft">${esc(this.user.email || '')}</p></div>
       <div class="account"><p id="sync" role="status"></p><div id="notice" role="status"></div>
-      ${aside?.user === this.user.id ? '<p>Certaines fiches de cet appareil étaient différentes de celles du compte. Celles du compte ont été gardées.</p><div><button class="btn" id="aside">Télécharger les anciennes fiches</button></div>' : ''}
-      <div><button class="btn" id="out">Se déconnecter</button></div>
-      <p class="soft">La déconnexion retire vos fiches de cet appareil. Elles restent dans votre compte.</p></div>`;
+      ${aside?.user === this.user.id ? `<p>${t`Certaines fiches de cet appareil étaient différentes de celles du compte. Celles du compte ont été gardées.`}</p><div><button class="btn" id="aside">${t`Télécharger les anciennes fiches`}</button></div>` : ''}
+      <div><button class="btn" id="out">${t`Se déconnecter`}</button></div>
+      <p class="soft">${t`La déconnexion retire vos fiches de cet appareil. Elles restent dans votre compte.`}</p></div>`;
     this.status();
     this.showNotice();
     if ($('#aside')) $('#aside').onclick = () => download(aside.data, 'atlas-memoire-anciennes-fiches.json');
@@ -133,15 +133,15 @@ const Compte = {
   },
 
   renderPassword() {
-    app.innerHTML = `<div class="head"><h1>Nouveau mot de passe</h1></div><div class="account"><form>
-      <label>Nouveau mot de passe (8 caractères au moins)<input class="field" type="password" name="password" minlength="8" autocomplete="new-password" required></label>
-      <button class="btn primary">Enregistrer</button></form><div id="notice" role="status"></div></div>`;
+    app.innerHTML = `<div class="head"><h1>${t`Nouveau mot de passe`}</h1></div><div class="account"><form>
+      <label>${t`Nouveau mot de passe (8 caractères au moins)`}<input class="field" type="password" name="password" minlength="8" autocomplete="new-password" required></label>
+      <button class="btn primary">${t`Enregistrer`}</button></form><div id="notice" role="status"></div></div>`;
     this.showNotice();
     $('form').onsubmit = async e => {
       e.preventDefault();
       const password = e.target.password.value;
       if (await this.run($('form .btn'), () => this.auth.updateUser({ password }))) {
-        this.recovery = false; this.notice = { text: 'Mot de passe enregistré.' }; this.render();
+        this.recovery = false; this.notice = { text: t`Mot de passe enregistré.` }; this.render();
       }
     };
   },
@@ -163,9 +163,9 @@ const Compte = {
     if (this.mode === 'in') await this.run(button, () => this.auth.signInWithPassword({ email, password }));
     else if (this.mode === 'up') {
       const data = await this.run(button, () => this.auth.signUp({ email, password, options: { emailRedirectTo: redirectTo } }));
-      if (data && !data.session) this.say('Ouvrez le lien que nous venons d’envoyer à cette adresse pour activer votre compte. Rien reçu ? Vous avez peut-être déjà un compte : essayez de vous connecter.');
+      if (data && !data.session) this.say(t`Ouvrez le lien que nous venons d’envoyer à cette adresse pour activer votre compte. Rien reçu ? Vous avez peut-être déjà un compte : essayez de vous connecter.`);
     } else if (await this.run(button, () => this.auth.resetPasswordForEmail(email, { redirectTo }))) {
-      this.say('Si un compte existe avec cette adresse, un lien vient de partir. Ouvrez-le dans ce navigateur.');
+      this.say(t`Si un compte existe avec cette adresse, un lien vient de partir. Ouvrez-le dans ce navigateur.`);
     }
   },
   async signOut() {
@@ -173,12 +173,12 @@ const Compte = {
     this.pending = true; $('#out').disabled = true;
     const sent = await Sync.now() && same(Store.data, Sync.meta?.base);
     this.pending = false; if ($('#out')) $('#out').disabled = false;
-    if (!sent && !confirm('Vos dernières modifications n’ont pas pu être envoyées à votre compte. Se déconnecter et les perdre ?')) return;
+    if (!sent && !confirm(t`Vos dernières modifications n’ont pas pu être envoyées à votre compte. Se déconnecter et les perdre ?`)) return;
     Sync.forget();
     Geo.quiz = Langues.quiz = Maths.quiz = Pao.drill = Pao.study = Pao.recall = Pi.run = null;
     Pao.entry = false;
     await this.auth.signOut({ scope: 'local' });
     this.setUser(null);
-    toast('Vous êtes déconnecté.');
+    toast(t`Vous êtes déconnecté.`);
   },
 };
