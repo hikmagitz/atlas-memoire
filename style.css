@@ -78,6 +78,9 @@ legend { font-weight: 700; padding: 0; margin-bottom: 10px; }
 .flag { display: block; max-width: 100%; border: 1px solid var(--line); object-fit: contain; }
 .ask .flag { height: clamp(130px, 28vh, 220px); }
 .ask:has(+ .map) .flag { height: clamp(90px, 15vh, 130px); }
+.read { font-weight: 400; }
+.choice .read { display: block; }
+[lang=ar] { font-size: 1.2em; line-height: 1.6; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .choice { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 12px 16px; text-align: left; background: var(--panel); border: 2px solid var(--line); border-radius: 10px; font-weight: 600; overflow-wrap: anywhere; }
 .choice:hover:not(:disabled) { border-color: var(--ink); }
