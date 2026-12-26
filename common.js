@@ -47,6 +47,12 @@ const Store = {
   load() {
     try { this.data = this.clean(JSON.parse(localStorage.getItem(this.key))); } catch { /* stockage absent ou illisible */ }
   },
+  // Une réponse ratée reste dans « Mes erreurs » jusqu'à deux bonnes réponses.
+  mark(key, ok) {
+    const weak = this.data.weak;
+    if (!ok) weak[key] = 2; else if (weak[key] > 1) weak[key]--; else delete weak[key];
+    this.save();
+  },
   save() {
     try { localStorage.setItem(this.key, JSON.stringify(this.data)); }
     catch { toast('Enregistrement impossible dans ce navigateur.'); }

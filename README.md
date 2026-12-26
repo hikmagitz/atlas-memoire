@@ -3,6 +3,7 @@
 Application web pour réviser et mémoriser :
 
 - **Géographie** : capitales, drapeaux et cartes de 197 pays, 50 États américains et 18 régions françaises
+- **Langues** : les mots français du quotidien à apprendre en anglais et en espagnol (une langue s’ajoute dans `langues-data.js`)
 - **PAO** : votre système Personne-Action-Objet pour les 52 cartes, avec entraînement et mémorisation d'un paquet
 - **Pi** : les 100 premières décimales, avec images associées et récitation chronométrée
 
