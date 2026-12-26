@@ -24,6 +24,10 @@ Le site existe en français et en anglais. Il suit la langue du navigateur, et l
 - `en.js` : les textes de l’interface en anglais. Un texte absent reste affiché en français.
 - `en-data.js` : les pays, capitales, précisions et titres de formules en anglais
 
+## Couleurs
+
+Les couleurs des modes clair et sombre sont les variables en haut de `style.css`. Le site suit le réglage de l’appareil, sauf si on choisit un mode avec le bouton du menu (`theme.js`). Ce choix reste sur l’appareil.
+
 ## Comptes
 
 Avec un compte (e-mail et mot de passe, ou Google si `SERVER.google` est activé), les données sont aussi enregistrées sur [Supabase](https://supabase.com) et suivies sur tous les appareils. Les modifications faites hors connexion sont fusionnées au retour du réseau.
