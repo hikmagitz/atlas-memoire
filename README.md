@@ -16,6 +16,14 @@ Sans compte, les données personnelles restent dans le navigateur (`localStorage
 
 Le menu est dans `index.html`, en deux groupes : « Apprendre » et « Mémoriser ». Pour ajouter un module, ajoutez son lien dans le groupe voulu et son objet dans `PAGES` (`main.js`). Le menu reste affiché à gauche sur ordinateur et s’ouvre avec un bouton sur petit écran (`menu.js`).
 
+## Langue du site
+
+Le site existe en français et en anglais. Il suit la langue du navigateur, et le bouton du groupe « Réglages » permet d’en changer ; le choix est gardé sur l’appareil.
+
+- `i18n.js` : choix de la langue (`LANG`) et fonction `t`, qui traduit un texte français : `` t`Quitter le quiz` ``
+- `en.js` : les textes de l’interface en anglais. Un texte absent reste affiché en français.
+- `en-data.js` : les pays, capitales, précisions et titres de formules en anglais
+
 ## Comptes
 
 Avec un compte (e-mail et mot de passe, ou Google si `SERVER.google` est activé), les données sont aussi enregistrées sur [Supabase](https://supabase.com) et suivies sur tous les appareils. Les modifications faites hors connexion sont fusionnées au retour du réseau.

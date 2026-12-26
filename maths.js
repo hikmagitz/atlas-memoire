@@ -9,13 +9,13 @@ const Maths = {
   weakKey: f => `maths:${f.id}`,
   pool() { return FORMULAS.filter(f => this.cfg.theme === 'all' || f.theme === this.cfg.theme); },
   themeField() {
-    return `<fieldset><legend>Thème</legend>${radios('theme', [['all', 'Tout'], ...Object.entries(FORMULA_THEMES)], this.cfg.theme)}</fieldset>`;
+    return `<fieldset><legend>${t`Thème`}</legend>${radios('theme', [['all', t`Tout`], ...Object.entries(FORMULA_THEMES)], this.cfg.theme)}</fieldset>`;
   },
 
   render() {
     if (this.quiz) return this.renderQuiz();
-    app.innerHTML = `<div class="head"><h1>Mathématiques</h1><p class="soft">${FORMULAS.length} formules à connaître : dérivées, intégrales et trigonométrie.</p></div>
-      ${tabsHTML([['quiz', 'Quiz'], ['list', 'Formules à apprendre']], this.tab)}<div id="view"></div>`;
+    app.innerHTML = `<div class="head"><h1>${t`Mathématiques`}</h1><p class="soft">${t`${FORMULAS.length} formules à connaître : dérivées, intégrales et trigonométrie.`}</p></div>
+      ${tabsHTML([['quiz', t`Quiz`], ['list', t`Formules à apprendre`]], this.tab)}<div id="view"></div>`;
     $$('[data-tab]').forEach(b => b.onclick = () => { this.tab = b.dataset.tab; this.render(); });
     this.tab === 'quiz' ? this.renderSetup() : this.renderList();
   },
@@ -27,10 +27,10 @@ const Maths = {
     const pool = c.weak ? weak : all;
     $('#view').innerHTML = `<form class="setup">
       ${this.themeField()}
-      <fieldset><legend>Réponse</legend>${radios('answer', [['qcm', 'Choix multiple'], ['self', 'De tête']], c.answer)}</fieldset>
-      <fieldset><legend>Questions</legend>${radios('count', [['10', '10'], ['20', '20'], ['all', `Toutes (${pool.length})`]], c.count)}</fieldset>
-      <fieldset><legend>Sélection</legend>${radios('weak', [['false', 'Tout mélanger'], ['true', `Mes erreurs (${weak.length})`, !weak.length]], c.weak)}</fieldset>
-      <div><button class="btn primary">Commencer le quiz</button></div></form>`;
+      <fieldset><legend>${t`Réponse`}</legend>${radios('answer', [['qcm', t`Choix multiple`], ['self', t`De tête`]], c.answer)}</fieldset>
+      <fieldset><legend>${t`Questions`}</legend>${radios('count', [['10', '10'], ['20', '20'], ['all', t`Toutes (${pool.length})`]], c.count)}</fieldset>
+      <fieldset><legend>${t`Sélection`}</legend>${radios('weak', [['false', t`Tout mélanger`], ['true', t`Mes erreurs (${weak.length})`, !weak.length]], c.weak)}</fieldset>
+      <div><button class="btn primary">${t`Commencer le quiz`}</button></div></form>`;
     const form = $('form');
     form.onchange = e => {
       const { name, value } = e.target;
@@ -48,7 +48,7 @@ const Maths = {
     const groups = new Map();
     for (const f of this.pool()) groups.set(f.group, [...(groups.get(f.group) || []), f]);
     $('#view').innerHTML = `<div class="setup">${this.themeField()}
-      ${[...groups].map(([name, list]) => `<section class="formulas"><h2>${FORMULA_THEMES[list[0].theme]} : ${name[0].toLowerCase()}${name.slice(1)}</h2>
+      ${[...groups].map(([name, list]) => `<section class="formulas"><h2>${t`${FORMULA_THEMES[list[0].theme]} : ${name[0].toLowerCase() + name.slice(1)}`}</h2>
         <ul>${list.map(f => `<li>${this.formula(f)}${f.note ? `<span class="soft note">${esc(f.note)}</span>` : ''}</li>`).join('')}</ul></section>`).join('')}</div>`;
     $$('[name=theme]').forEach(r => r.onchange = () => { this.cfg.theme = r.value; this.renderList(); $('[name=theme]:checked').focus(); });
   },
@@ -63,11 +63,11 @@ const Maths = {
     const f = q.items[q.i], self = this.cfg.answer === 'self';
     const choices = self ? [] : shuffle([f.right, ...f.wrong]);
     app.innerHTML = `<div class="quiz">
-      <div class="row between"><span class="num">Question ${q.i + 1} / ${q.items.length} · ${q.right} juste${q.right > 1 ? 's' : ''}</span><button class="link" id="quit">Quitter le quiz</button></div>
+      <div class="row between"><span class="num">${t`Question ${q.i + 1} / ${q.items.length} · ${q.right} juste${q.right > 1 ? 's' : ''}`}</span><button class="link" id="quit">${t`Quitter le quiz`}</button></div>
       <div class="progress"><i style="width:${q.i / q.items.length * 100}%"></i></div>
-      <div class="ask"><p class="soft">Complétez la formule</p>
+      <div class="ask"><p class="soft">${t`Complétez la formule`}</p>
         <h1 class="big-tex">${this.tex(`${f.left}=\\;?`)}</h1>${f.note ? `<p class="soft">${esc(f.note)}</p>` : ''}</div>
-      ${self ? '<div class="row reveal"><button class="btn primary" id="show">Voir la réponse</button></div>'
+      ${self ? `<div class="row reveal"><button class="btn primary" id="show">${t`Voir la réponse`}</button></div>`
         : `<div class="choices maths">${choices.map((s, i) => `<button class="choice" data-i="${i}"><kbd>${i + 1}</kbd><span class="tex">${this.tex(s)}</span></button>`).join('')}</div>`}
       <div id="fb" aria-live="polite"></div></div>`;
     $('#quit').onclick = () => this.stop();
@@ -82,7 +82,7 @@ const Maths = {
     if (!self) return;
     $('#show').onclick = () => {
       $('.reveal').innerHTML = `<div class="tex">${this.formula(f)}</div>
-        <div class="row"><button class="btn" data-ok="">Je ne savais pas</button><button class="btn" data-ok="1">Je savais</button></div>`;
+        <div class="row"><button class="btn" data-ok="">${t`Je ne savais pas`}</button><button class="btn" data-ok="1">${t`Je savais`}</button></div>`;
       $$('[data-ok]').forEach(b => b.onclick = () => { this.score(f, !!b.dataset.ok); this.next(); });
       $('[data-ok]').focus({ preventScroll: true });
     };
@@ -100,8 +100,8 @@ const Maths = {
   answer(f, ok) {
     const q = this.quiz;
     this.score(f, ok);
-    $('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'ko'}"><div class="tex"><strong>${ok ? 'Juste' : 'Raté'}</strong>${this.formula(f)}</div>
-      <button class="btn primary" id="next">${q.i + 1 === q.items.length ? 'Voir le résultat' : 'Question suivante'}</button></div>`;
+    $('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'ko'}"><div class="tex"><strong>${ok ? t`Juste` : t`Raté`}</strong>${this.formula(f)}</div>
+      <button class="btn primary" id="next">${q.i + 1 === q.items.length ? t`Voir le résultat` : t`Question suivante`}</button></div>`;
     $('#next').onclick = () => this.next();
     $('#next').focus({ preventScroll: true });
     $('#fb').scrollIntoView({ block: 'nearest' });
@@ -109,10 +109,10 @@ const Maths = {
 
   renderResult() {
     const q = this.quiz;
-    app.innerHTML = `<div class="head"><h1>${q.right} sur ${q.items.length}</h1>
-      <p>${q.missed.length ? 'À revoir. Ces formules restent dans « Mes erreurs » jusqu’à deux bonnes réponses.' : 'Sans faute.'}</p></div>
+    app.innerHTML = `<div class="head"><h1>${t`${q.right} sur ${q.items.length}`}</h1>
+      <p>${q.missed.length ? t`À revoir. Ces formules restent dans « Mes erreurs » jusqu’à deux bonnes réponses.` : t`Sans faute.`}</p></div>
       ${q.missed.length ? `<div class="formulas"><ul>${q.missed.map(f => `<li>${this.formula(f)}</li>`).join('')}</ul></div>` : ''}
-      <div class="row">${q.missed.length ? '<button class="btn primary" id="retry">Refaire mes erreurs</button>' : ''}<button class="btn" id="back">Nouveau quiz</button></div>`;
+      <div class="row">${q.missed.length ? `<button class="btn primary" id="retry">${t`Refaire mes erreurs`}</button>` : ''}<button class="btn" id="back">${t`Nouveau quiz`}</button></div>`;
     if (q.missed.length) $('#retry').onclick = () => this.start(shuffle(q.missed));
     $('#back').onclick = () => this.stop();
   },

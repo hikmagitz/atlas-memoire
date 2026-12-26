@@ -19,16 +19,21 @@ $('#import-file').onchange = async e => {
   try {
     const raw = JSON.parse(await file.text());
     if (!isObject(raw) || !isObject(raw.pao)) throw new Error('format');
-    if (!confirm(`Remplacer vos données actuelles${Compte.user ? ', y compris dans votre compte,' : ''} par celles de ce fichier ?`)) return;
+    if (!confirm(Compte.user ? t`Remplacer vos données actuelles, y compris dans votre compte, par celles de ce fichier ?` : t`Remplacer vos données actuelles par celles de ce fichier ?`)) return;
     Store.data = Store.clean(raw);
     Store.save();
     Geo.quiz = Langues.quiz = Maths.quiz = Pao.drill = Pao.study = Pao.recall = Pi.run = null;
     Pao.entry = false;
     route();
-    toast('Données restaurées.');
-  } catch { toast('Ce fichier n’est pas une sauvegarde Atlas & Mémoire.'); }
+    toast(t`Données restaurées.`);
+  } catch { toast(t`Ce fichier n’est pas une sauvegarde Atlas & Mémoire.`); }
 };
 
+// Le bouton nomme l'autre langue, dans cette langue.
+$('#lang span').lang = LANG === 'fr' ? 'en' : 'fr';
+$('#lang').onclick = () => setLang(LANG === 'fr' ? 'en' : 'fr');
+
+translatePage();
 Menu.init();
 Store.load();
 Sync.loadMeta();
