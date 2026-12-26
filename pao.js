@@ -22,7 +22,7 @@ const Pao = {
       <div><div class="pao-row pao-head"><span>Carte</span><span>Personne</span><span>Action</span><span>Objet</span></div>
       ${RANKS.map(r => { const id = this.suit + r; return `<div class="pao-row">${cardHTML(id)}${Object.entries(PARTS).map(([k, label]) =>
         `<input class="field" data-id="${id}" data-part="${k}" value="${esc(Store.data.pao[id]?.[k] || '')}" placeholder="${label}" aria-label="${label}, ${cardName(id)}" autocomplete="off">`).join('')}</div>`; }).join('')}</div>
-      <p class="soft">Enregistré automatiquement dans ce navigateur.</p></div>`;
+      <p class="soft">Enregistré automatiquement ${Compte.user ? 'dans votre compte' : 'dans ce navigateur'}.</p></div>`;
     $$('[name=suit]').forEach(r => r.onchange = () => { this.suit = r.value; this.config(); $('[name=suit]:checked').focus(); });
     $$('[data-part]').forEach(input => input.oninput = () => {
       const e = Store.data.pao[input.dataset.id] ??= { p: '', a: '', o: '' };

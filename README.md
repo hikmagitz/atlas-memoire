@@ -8,7 +8,16 @@ Application web pour réviser et mémoriser :
 - **Pi** : les 100 premières décimales, avec images associées et récitation chronométrée
 
 Site statique sans compilation : ouvrez `index.html` ou publiez le dossier avec GitHub Pages.
-Les données personnelles restent dans le navigateur (`localStorage`). Utilisez « Sauvegarder » pour les exporter.
+Sans compte, les données personnelles restent dans le navigateur (`localStorage`). « Sauvegarder » les exporte.
+
+## Comptes
+
+Avec un compte (e-mail et mot de passe, ou Google si `SERVER.google` est activé), les données sont aussi enregistrées sur [Supabase](https://supabase.com) et suivies sur tous les appareils. Les modifications faites hors connexion sont fusionnées au retour du réseau.
+
+- `compte.js` : connexion, et adresse du serveur (`SERVER`). Si elle est vide, l'application marche sans comptes.
+- `sync.js` : fusion et envoi des données
+- `supabase/atlas_saves.sql` : la table à créer
+- `vendor/` : la bibliothèque `@supabase/supabase-js`, copiée depuis npm
 
 Une connexion est nécessaire pour les drapeaux et les cartes.
 
