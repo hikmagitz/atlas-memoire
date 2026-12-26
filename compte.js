@@ -1,5 +1,5 @@
 /* Adresse et clé publique du serveur de comptes. Vides : l'application marche sans comptes. */
-const SERVER = { url: '', key: '', google: false }; // google : à activer une fois Google configuré dans Supabase
+const SERVER = { url: 'https://senjthzbtscysxqvuavr.supabase.co', key: 'sb_publishable_PZ0q6MnjianZKh1kmIyy5g_dzx2PyUB', google: false }; // google : à activer une fois Google configuré dans Supabase
 
 const AUTH_ERRORS = {
   invalid_credentials: 'Adresse ou mot de passe incorrect.',
