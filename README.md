@@ -5,6 +5,7 @@ Application web pour réviser et mémoriser :
 - **Géographie** : capitales, drapeaux et cartes de 197 pays, 50 États américains et 18 régions françaises
 - **Langues** : les mots du quotidien en français, anglais, espagnol, allemand, roumain et arabe, d’une langue vers n’importe quelle autre (une langue s’ajoute dans `langues-data.js`)
 - **Maths** : les formules de dérivées, d’intégrales et de trigonométrie, en quiz ou en liste (une formule s’ajoute dans `maths-data.js`)
+- **Ouvertures d’échecs** : 12 ouvertures classiques, expliquées coup par coup puis à rejouer sur l’échiquier (une ouverture s’ajoute dans `echecs-data.js`)
 - **PAO** : votre système Personne-Action-Objet pour les 52 cartes, avec entraînement et mémorisation d'un paquet
 - **Pi** : les 100 premières décimales, avec images associées et récitation chronométrée
 
@@ -25,6 +26,8 @@ Avec un compte (e-mail et mot de passe, ou Google si `SERVER.google` est activé
 - `vendor/` : la bibliothèque `@supabase/supabase-js`, copiée depuis npm
 
 Les formules sont affichées par [KaTeX](https://katex.org), copié depuis npm dans `vendor/katex/`.
+
+Les pièces d’échecs de `vendor/echecs/` viennent de Wikimedia Commons (CC BY-SA 3.0, auteurs dans `vendor/echecs/LICENSE`).
 
 Une connexion est nécessaire pour les drapeaux et les cartes.
 

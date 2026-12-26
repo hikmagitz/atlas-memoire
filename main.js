@@ -1,4 +1,4 @@
-const PAGES = { geo: Geo, langues: Langues, maths: Maths, pao: Pao, pi: Pi, ...(Compte.enabled && { compte: Compte }) };
+const PAGES = { geo: Geo, langues: Langues, maths: Maths, echecs: Echecs, pao: Pao, pi: Pi, ...(Compte.enabled && { compte: Compte }) };
 const page = () => PAGES[location.hash.slice(1)] || Geo;
 
 function route() {
